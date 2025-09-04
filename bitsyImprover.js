@@ -87,7 +87,7 @@
 
   function propagatePaintEdit() {
     paintTool.updateCanvas();
-    paintTool.drawing.updateImageSource();
+    renderer.SetDrawingSource(drawing.drw, getDrawingImageSource(drawing));
     refreshGameData();
     roomTool.drawEditMap();
 
