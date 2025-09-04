@@ -35,7 +35,7 @@
   }
 
   function getCurrentRoom() {
-    return room[curRoom];
+    return room[roomIndex];
   }
 
   function makePaintTransformer(shade) {
@@ -136,7 +136,7 @@
       option.value = room.id;
       roomPicker.appendChild(option);
     });
-    roomPicker.value = curRoom;
+    roomPicker.value = roomIndex;
   }
 
   refreshRoomPicker();
@@ -169,7 +169,7 @@
   colPicker.addEventListener("click", refreshColPicker);
 
   window.getContrastingColor = (palId) => {
-    if (!palId) palId = curPal();
+    if (!palId) palId = paletteTool.GetSelectedId();
     const background = getPal(palId)[0];
     const [r, g, b] = background;
     const l = (r + g + b) / (3 * 255);
@@ -181,7 +181,7 @@
     .getElementById("paintNavigationControls")
     .insertAdjacentElement("afterEnd", makeToolbar(paintActions));
   document
-    .getElementById("roomNav")
+    .getElementsByClassName("navControl bitsy-playmode-hide")[0]
     .insertAdjacentElement("afterEnd", roomToolbar);
 
   const playModeCheck = document.getElementById("playModeCheck");
