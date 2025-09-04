@@ -31,7 +31,7 @@
     const frameIndex = paintTool.isCurDrawingAnimated
       ? paintTool.curDrawingFrameIndex
       : 0;
-    return paintTool.drawing.getFrameData(frameIndex);
+    return getDrawingFrameData(drawing, frameIndex);
   }
 
   function getCurrentRoom() {
