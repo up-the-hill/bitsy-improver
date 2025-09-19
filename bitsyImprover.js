@@ -81,7 +81,7 @@
         .map(transformObject);
 
       refreshGameData();
-      roomTool.drawEditMap();
+      // roomTool.drawEditMap();
     };
   }
 
@@ -89,7 +89,7 @@
     paintTool.updateCanvas();
     renderer.SetDrawingSource(drawing.drw, getDrawingImageSource(drawing));
     refreshGameData();
-    roomTool.drawEditMap();
+    // roomTool.drawEditMap();
 
     if (paintTool.explorer != null)
       paintTool.explorer.RenderThumbnail(paintTool.drawing.id);
@@ -142,13 +142,13 @@
   refreshRoomPicker();
   roomPicker.addEventListener("click", refreshRoomPicker);
 
-  const colPicker = document.createElement("select");
-  colPicker.style.setProperty("flex", "1");
-  colPicker.addEventListener("change", () => {
-    paintTool.getCurObject().col = colPicker.value;
-    propagatePaintEdit();
-  });
-  document.getElementById("paintEditMain").appendChild(colPicker);
+  // const colPicker = document.createElement("select");
+  // colPicker.style.setProperty("flex", "1");
+  // colPicker.addEventListener("change", () => {
+  //   paintTool.getCurObject().col = colPicker.value;
+  //   propagatePaintEdit();
+  // });
+  // document.getElementById("paintEditMain").appendChild(colPicker);
 
   const colNames = ["background", "tile", "sprite"];
   function refreshColPicker() {
@@ -184,16 +184,16 @@
     .getElementsByClassName("navControl bitsy-playmode-hide")[0]
     .insertAdjacentElement("afterEnd", roomToolbar);
 
-  const playModeCheck = document.getElementById("playModeCheck");
-  playModeCheck.addEventListener("input", () => {
-    document
-      .getElementById("editorWindow")
-      .classList.toggle("playtest", playModeCheck.checked);
-  });
-
-  const style = document.createElement("style");
-  document.head.appendChild(style);
-  style.innerHTML = [
-    ".playtest .panel { background-image: repeating-linear-gradient( -45deg, transparent, transparent .5em, pink .5em, pink 1em ); }",
-  ].join("\n");
+  // const playModeCheck = document.getElementById("playModeCheck");
+  // playModeCheck.addEventListener("input", () => {
+  //   document
+  //     .getElementById("editorWindow")
+  //     .classList.toggle("playtest", playModeCheck.checked);
+  // });
+  //
+  // const style = document.createElement("style");
+  // document.head.appendChild(style);
+  // style.innerHTML = [
+  //   ".playtest .panel { background-image: repeating-linear-gradient( -45deg, transparent, transparent .5em, pink .5em, pink 1em ); }",
+  // ].join("\n");
 })();
