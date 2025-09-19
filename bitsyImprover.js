@@ -150,23 +150,23 @@
   // });
   // document.getElementById("paintEditMain").appendChild(colPicker);
 
-  const colNames = ["background", "tile", "sprite"];
-  function refreshColPicker() {
-    colPicker.innerHTML = "";
-    const limit = Math.min(
-      ...Object.values(palette).map((palette) => palette.colors.length),
-    );
-    for (let i = 0; i < limit; ++i) {
-      const option = document.createElement("option");
-      option.innerText = `COL ${i}` + (i < 3 ? ` (${colNames[i]})` : "");
-      option.value = i;
-      colPicker.appendChild(option);
-    }
-    colPicker.value = paintTool.getCurObject.col;
-  }
-
-  refreshColPicker();
-  colPicker.addEventListener("click", refreshColPicker);
+  // const colNames = ["background", "tile", "sprite"];
+  // function refreshColPicker() {
+  //   colPicker.innerHTML = "";
+  //   const limit = Math.min(
+  //     ...Object.values(palette).map((palette) => palette.colors.length),
+  //   );
+  //   for (let i = 0; i < limit; ++i) {
+  //     const option = document.createElement("option");
+  //     option.innerText = `COL ${i}` + (i < 3 ? ` (${colNames[i]})` : "");
+  //     option.value = i;
+  //     colPicker.appendChild(option);
+  //   }
+  //   colPicker.value = paintTool.getCurObject.col;
+  // }
+  //
+  // refreshColPicker();
+  // colPicker.addEventListener("click", refreshColPicker);
 
   window.getContrastingColor = (palId) => {
     if (!palId) palId = paletteTool.GetSelectedId();
@@ -183,17 +183,4 @@
   document
     .getElementsByClassName("navControl bitsy-playmode-hide")[0]
     .insertAdjacentElement("afterEnd", roomToolbar);
-
-  // const playModeCheck = document.getElementById("playModeCheck");
-  // playModeCheck.addEventListener("input", () => {
-  //   document
-  //     .getElementById("editorWindow")
-  //     .classList.toggle("playtest", playModeCheck.checked);
-  // });
-  //
-  // const style = document.createElement("style");
-  // document.head.appendChild(style);
-  // style.innerHTML = [
-  //   ".playtest .panel { background-image: repeating-linear-gradient( -45deg, transparent, transparent .5em, pink .5em, pink 1em ); }",
-  // ].join("\n");
 })();
